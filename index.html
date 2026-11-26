@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore - Sistema de Gestión</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <h1>TechStore — Sistema de Gestión</h1>
+      <button id="btn-reset" class="btn-secondary">Restablecer datos del Excel</button>
+    </div>
+    <nav id="tabs"></nav>
+  </header>
+
+  <main>
+    <!-- ===================== SECCIÓN CRUD ===================== -->
+    <section id="crud-section">
+      <div class="section-header">
+        <h2 id="table-title"></h2>
+        <button id="btn-new" class="btn-primary">+ Nuevo registro</button>
+      </div>
+
+      <div id="table-info" class="table-info"></div>
+
+      <div class="table-container">
+        <table id="data-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <!-- ===================== SECCIÓN CONSULTAS ===================== -->
+    <section id="queries-section" class="hidden">
+      <h2>Consultas Dinámicas</h2>
+
+      <div class="queries-grid">
+        <!-- Constructor de consulta dinámica -->
+        <div class="query-card">
+          <h3>Constructor de Consulta</h3>
+          <p class="hint">Filtra los registros de cualquier tabla por un campo y una condición.</p>
+
+          <div class="form-row">
+            <label for="query-table">Tabla</label>
+            <select id="query-table"></select>
+          </div>
+          <div class="form-row">
+            <label for="query-field">Campo</label>
+            <select id="query-field"></select>
+          </div>
+          <div class="form-row">
+            <label for="query-operator">Operador</label>
+            <select id="query-operator">
+              <option value="=">Igual a (=)</option>
+              <option value="!=">Diferente de (!=)</option>
+              <option value=">">Mayor que (&gt;)</option>
+              <option value="<">Menor que (&lt;)</option>
+              <option value=">=">Mayor o igual (&gt;=)</option>
+              <option value="<=">Menor o igual (&lt;=)</option>
+              <option value="contains">Contiene texto</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="query-value">Valor</label>
+            <input type="text" id="query-value" placeholder="Valor a buscar">
+          </div>
+          <button id="btn-query" class="btn-primary">Ejecutar consulta</button>
+        </div>
+
+        <!-- Consultas predefinidas -->
+        <div class="query-card">
+          <h3>Consultas Predefinidas</h3>
+          <p class="hint">Consultas comunes sobre los datos de TechStore.</p>
+          <div class="query-buttons">
+            <button class="query-btn" data-query="low-stock">Productos con stock bajo (1-9)</button>
+            <button class="query-btn" data-query="out-of-stock">Productos agotados (stock = 0)</button>
+            <button class="query-btn" data-query="products-by-category">Productos por categoría</button>
+            <button class="query-btn" data-query="inventory-value">Valor total del inventario</button>
+            <button class="query-btn" data-query="top-products">Top 10 productos más vendidos</button>
+            <button class="query-btn" data-query="total-by-product">Total vendido por producto</button>
+            <button class="query-btn" data-query="sales-by-status">Ventas por estado</button>
+            <button class="query-btn" data-query="sales-by-client">Ventas por cliente</button>
+            <button class="query-btn" data-query="top-clients">Top 10 clientes</button>
+            <button class="query-btn" data-query="sales-by-seller">Ventas por vendedor</button>
+            <button class="query-btn" data-query="sales-by-branch">Ventas por sucursal</button>
+            <button class="query-btn" data-query="sales-by-payment">Ventas por método de pago</button>
+            <button class="query-btn" data-query="sales-by-channel">Ventas por canal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div class="query-results">
+        <h3>Resultados</h3>
+        <div id="query-result-info" class="result-info">Ejecuta una consulta para ver resultados.</div>
+        <div class="table-container">
+          <table id="query-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== MODAL FORMULARIO ===================== -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title"></h3>
+        <button id="modal-close" class="btn-close">&times;</button>
+      </div>
+      <form id="record-form"></form>
+    </div>
+  </div>
+
+  <!-- data.js contiene SEED_DATA (todos los registros del Excel) -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
